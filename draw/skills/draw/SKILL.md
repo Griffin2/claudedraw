@@ -1,10 +1,6 @@
 ---
 name: draw
-description: Draw any subject from imagination as scribble-art SVG — 45° angled fill strokes, hand-wobbled ink outlines, grain texture. Use when the user says "draw", "sketch", or "trace" a subject.
-compatibility: Requires Python 3 (stdlib only — no third-party packages).
-metadata:
-  author: Griffin2
-  version: "2.1"
+description: Draw any subject from imagination as scribble-art SVG with 45-degree angled fill strokes, hand-wobbled ink outlines, and grain texture. Use when the user says draw, sketch, or trace a subject.
 ---
 
 Classify → load sub-instructions → generate SVG → `draw.py` adds fills, wobble, grain automatically.

@@ -1,0 +1,8 @@
+{
+  "name": "draw",
+  "description": "Draw any subject from imagination as scribble-art SVG with angled fill strokes, hand-wobbled ink outlines, and grain texture.",
+  "version": "2.1.0",
+  "author": {
+    "name": "Griffin2"
+  }
+}
