@@ -21,6 +21,16 @@ Say "draw a frog" and Claude imagines a composition and renders it. Give it a ph
 
 The skill itself lives in [`draw/`](draw/); everything else in this repo (this README, the example images, the license) is packaging.
 
+## Before & after: the same prompt, with and without the skill
+
+Ask plain Claude for an SVG and you get clean, flat vector clipart. Ask with claudedraw installed and you get a hand-drawn scribble illustration — same model, same prompt.
+
+| prompt | without the skill | with claudedraw |
+|---|---|---|
+| `"draw a dog"` | <img src="comparisons/dog-before.png" width="280" alt="Flat vector clipart dog"> | <img src="comparisons/dog-after.png" width="280" alt="Scribble-art dog with hatched fills and wobbly outlines"> |
+| `"draw a bearded man with glasses"` | <img src="comparisons/portrait-before.png" width="280" alt="Flat vector avatar of a man"> | <img src="comparisons/portrait-after.png" width="280" alt="Scribble-art portrait of a bearded man with round glasses"> |
+| `"draw a city street"` | <img src="comparisons/city-before.png" width="280" alt="Flat vector city skyline with rectangular buildings"> | <img src="comparisons/city-after.png" width="280" alt="Scribble-art city street with wobbly colorful buildings"> |
+
 ## Install in Claude apps (claude.ai / desktop / mobile)
 
 1. Zip the skill folder:
