@@ -19,7 +19,7 @@ Say "draw a frog" and Claude imagines a composition and renders it. Give it a ph
 - **A hard style rule**: no straight lines or sharp corners anywhere — every drawn shape is authored as a curve, never a polygon, so it always reads as hand-drawn rather than vector-clean
 - **Zero dependencies**: the rendering engine is pure Python stdlib, so the skill runs anywhere Python 3 runs — including sandboxed code-execution environments
 
-The skill itself lives in [`draw/`](draw/); everything else in this repo (this README, the example images, the license) is packaging.
+The skill lives in [`draw/skills/draw/`](draw/skills/draw/), packaged as a Claude Code plugin ([`draw/`](draw/)) and distributed through this repo's own plugin marketplace; everything else here (this README, the example images, the license) is packaging.
 
 ## Before & after: the same prompt, with and without the skill
 
@@ -31,24 +31,31 @@ Ask plain Claude for an SVG and you get clean, flat vector clipart. Ask with cla
 | `"draw a bearded man with glasses"` | <img src="comparisons/portrait-before.png" width="280" alt="Flat vector avatar of a man"> | <img src="comparisons/portrait-after.png" width="280" alt="Scribble-art portrait of a bearded man with round glasses"> |
 | `"draw a city street"` | <img src="comparisons/city-before.png" width="280" alt="Flat vector city skyline with rectangular buildings"> | <img src="comparisons/city-after.png" width="280" alt="Scribble-art city street with wobbly colorful buildings"> |
 
+## Install in Claude Code (plugin marketplace)
+
+This repo is its own plugin marketplace. Inside Claude Code, run:
+
+```
+/plugin marketplace add Griffin2/claudedraw
+/plugin install draw@claudedraw
+```
+
+Or, to install just the bare skill without the plugin system:
+
+```
+cp -r draw/skills/draw ~/.claude/skills/draw
+```
+
+No pip installs needed — the renderer is stdlib-only. (To preview the SVG output as PNG locally, any SVG rasterizer works, e.g. `cairosvg`.)
+
 ## Install in Claude apps (claude.ai / desktop / mobile)
 
 1. Zip the skill folder:
    ```
-   cd claudedraw-release && zip -r draw.zip draw
+   git clone https://github.com/Griffin2/claudedraw && cd claudedraw/draw/skills && zip -r draw.zip draw
    ```
 2. In claude.ai, go to **Settings → Capabilities**, enable **Code execution**, and upload `draw.zip` under **Skills**.
 3. Ask Claude to draw something.
-
-## Install in Claude Code
-
-Copy the skill folder into your skills directory:
-
-```
-cp -r draw ~/.claude/skills/draw
-```
-
-No pip installs needed — the renderer is stdlib-only. (To preview the SVG output as PNG locally, any SVG rasterizer works, e.g. `cairosvg`.)
 
 ## Usage
 
@@ -57,13 +64,13 @@ Just ask Claude to draw something:
 - `"draw a dog"` — no image needed, Claude imagines the composition
 - `"draw @path/to/photo.png"` (or attach a photo in the app) — Claude classifies the subject and traces it in the same style
 
-Claude follows the skill's own instructions (`draw/SKILL.md`) end to end: pick a category, author an SVG description of the composition, and render it via `draw.py`, which applies all the styling (fills, wobble, grain) as pure SVG markup.
+Claude follows the skill's own instructions (`draw/skills/draw/SKILL.md`) end to end: pick a category, author an SVG description of the composition, and render it via `draw.py`, which applies all the styling (fills, wobble, grain) as pure SVG markup.
 
 ## How it works
 
-- `draw/SKILL.md` — the instructions Claude reads: palette, composition budget, the wobbly-lines rule, and the step-by-step drawing process (including a one-pass self-verification step when tracing a photo, comparing the render against the source before finishing)
-- `draw/instructions/*.md` — composition guidance specific to each of the five categories
-- `draw/draw.py` / `draw/canvas.py` — the rendering engine. Claude authors a plain, undecorated SVG (shapes with semantic classes like `fill`, `stroke-sil`, `stroke-int`); `canvas.py` replaces each classed shape with 45°-angled scribble hatching and Ornstein-Uhlenbeck wobble, entirely as SVG markup — there's no rasterization step anywhere in the pipeline
+- `draw/skills/draw/SKILL.md` — the instructions Claude reads: palette, composition budget, the wobbly-lines rule, and the step-by-step drawing process (including a one-pass self-verification step when tracing a photo, comparing the render against the source before finishing)
+- `draw/skills/draw/instructions/*.md` — composition guidance specific to each of the five categories
+- `draw/skills/draw/draw.py` / `canvas.py` — the rendering engine. Claude authors a plain, undecorated SVG (shapes with semantic classes like `fill`, `stroke-sil`, `stroke-int`); `canvas.py` replaces each classed shape with 45°-angled scribble hatching and Ornstein-Uhlenbeck wobble, entirely as SVG markup — there's no rasterization step anywhere in the pipeline
 
 Every image in the gallery above was drawn by the skill itself from a one-line prompt.
 

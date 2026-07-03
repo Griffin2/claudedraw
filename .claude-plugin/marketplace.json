@@ -1,0 +1,22 @@
+{
+  "name": "claudedraw",
+  "description": "Hand-drawn scribble-art drawing skill for Claude — wobbly ink outlines, 45° hatched fills, and grain, output as pure SVG.",
+  "owner": {
+    "name": "Griffin2",
+    "url": "https://github.com/Griffin2"
+  },
+  "plugins": [
+    {
+      "name": "draw",
+      "source": "./draw",
+      "description": "Draw any subject from imagination as scribble-art SVG with angled fill strokes, hand-wobbled ink outlines, and grain texture.",
+      "version": "2.1.0",
+      "author": {
+        "name": "Griffin2"
+      },
+      "homepage": "https://github.com/Griffin2/claudedraw",
+      "license": "MIT",
+      "keywords": ["drawing", "svg", "art", "sketch", "illustration"]
+    }
+  ]
+}
